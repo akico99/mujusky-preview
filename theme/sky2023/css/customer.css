@@ -463,20 +463,11 @@ height:45px;
   background: rgba(9, 45, 139, 0.9);
 }
 
-/* 매장 영상(유튜브 쇼츠) */
-#sky_video { padding:130px 0; background:#152357; color:#fff; overflow:hidden; }
-#sky_video .container { display:flex; align-items:center; justify-content:center; gap:130px; }
-#sky_video .sv_text { width:540px; }
-#sky_video .sv_kicker { display:inline-block; margin-bottom:30px; padding:6px 20px; border:1px solid rgba(255,255,255,.45); border-radius:30px; font-size:18px; }
-#sky_video h2 { margin-bottom:36px; font-size:56px; font-weight:700; line-height:72px; }
-#sky_video h2 span { color:#0096eb; }
-#sky_video .sv_desc { margin-bottom:56px; font-size:21px; line-height:35px; color:rgba(255,255,255,.8); }
-#sky_video .sv_btns a { display:inline-block; padding:10px 40px; border-radius:30px; font-size:24px; }
-#sky_video .sv_btns a + a { margin-left:12px; }
-#sky_video .sv_btn_reserve { background:#fb6b14; color:#fff; }
-#sky_video .sv_btn_kakao { background:#fee500; color:#191919; }
-#sky_video .sv_stage { flex-shrink:0; width:340px; padding:10px; border-radius:46px; background:#0b1233; box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.15); }
-#sky_video .sv_frame { position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:36px; background:#000; }
+/* 매장 영상(유튜브 쇼츠) — 글 없이 영상만 가운데에 크게 */
+#sky_video { padding:20px 0; background:#152357; }
+#sky_video .sv_stage { width:fit-content; margin:0 auto; padding:6px; border-radius:42px; background:#0b1233; box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.15); }
+/* 고정 상단 메뉴(100px)·하단 셀프견적 바(100px)·위아래 여백(40px)·틀 테두리(12px)를 뺀 화면 높이에 맞춘다. */
+#sky_video .sv_frame { position:relative; width:clamp(320px, calc((100vh - 252px) * 9 / 16), 500px); aspect-ratio:9/16; overflow:hidden; border-radius:36px; background:#000; }
 #sky_video .sv_player, #sky_video .sv_frame iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
 #sky_video .sv_poster { position:absolute; top:0; left:0; z-index:1; width:100%; height:100%; object-fit:cover; cursor:pointer; transition:opacity .45s ease; }
 #sky_video.is-ready .sv_poster { opacity:0; pointer-events:none; }
