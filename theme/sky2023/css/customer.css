@@ -463,6 +463,14 @@ height:45px;
   background: rgba(9, 45, 139, 0.9);
 }
 
+/* 상담 통계 — 둥근 반투명 카드 3개, 단위는 하늘색 */
+#sky_stats { padding:110px 0 30px; background:#152357; color:#fff; }
+#sky_stats .ss_list { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; width:1200px; margin:0 auto; }
+#sky_stats .ss_list li { padding:46px 20px 44px; border:1px solid rgba(255,255,255,.12); border-radius:28px; background:rgba(255,255,255,.05); text-align:center; }
+#sky_stats .ss_list em { display:block; font-size:20px; font-weight:300; font-style:normal; color:rgba(255,255,255,.75); }
+#sky_stats .ss_list p { margin-top:16px; font-size:76px; font-weight:700; line-height:1; letter-spacing:-2px; }
+#sky_stats .ss_list p span { margin-left:6px; font-size:30px; font-weight:500; letter-spacing:0; color:#0096eb; }
+
 /* 스카이스키는 다릅니다 — 남색 위에 옅은 매장 사진, 위아래 끝은 남색으로 이어짐 */
 #sky_diff { position:relative; overflow:hidden; padding:160px 0 150px; background:#152357; color:#fff; text-align:center; }
 #sky_diff .sd_photo { position:absolute; top:0; right:0; bottom:0; left:0; background:linear-gradient(180deg, #152357 0%, rgba(21,35,87,.8) 28%, rgba(21,35,87,.8) 72%, #152357 100%), url("../img/main/wear/2.jpg") center / cover no-repeat; }
