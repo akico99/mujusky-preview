@@ -211,7 +211,7 @@ $(function() {
 
 <!-- 상담 통계 시작 { -->
 <section id="sky_stats">
-	<ul class="ss_list">
+	<ul class="ss_list" data-aos="fade-up">
 		<li>
 			<em>오늘 상담신청건</em>
 			<p><strong class="counter">89</strong><span>명</span></p>
@@ -231,17 +231,17 @@ $(function() {
 <!-- 스카이스키는 다릅니다 시작 { -->
 <section id="sky_diff">
 	<div class="sd_photo" aria-hidden="true"></div>
-	<h2 class="sd_title"><span>스카이스키는</span> <strong>다릅니다<em>.</em></strong></h2>
-	<p class="sd_desc"><span>2026/2027시즌</span> <span>스카이스키샵을 찾은 고객님들이</span> <span>직접 남겨주신 생생한 후기를</span> <span>직접 확인하세요.</span></p>
-	<a class="sd_btn" href="https://pcmap.place.naver.com/place/11590790/review/visitor?entry=pll&from=map&fromNxList=true&fromPanelNum=1&ts=1669053948141&type=list" target="_blank">후기 확인하기 →</a>
+	<h2 class="sd_title" data-aos="fade-up"><span>스카이스키는</span> <strong>다릅니다<em>.</em></strong></h2>
+	<p class="sd_desc" data-aos="fade-up" data-aos-delay="200"><span>2026/2027시즌</span> <span>스카이스키샵을 찾은 고객님들이</span> <span>직접 남겨주신 생생한 후기를</span> <span>직접 확인하세요.</span></p>
+	<a class="sd_btn" href="https://pcmap.place.naver.com/place/11590790/review/visitor?entry=pll&from=map&fromNxList=true&fromPanelNum=1&ts=1669053948141&type=list" target="_blank" data-aos="fade-up" data-aos-delay="400">후기 확인하기 →</a>
 </section>
 <!-- } 스카이스키는 다릅니다 끝 -->
 
 <!-- 매장 영상(유튜브 쇼츠) 시작 { -->
 <section id="sky_video">
-	<p class="sv_kicker">매장 미리보기</p>
-	<h2>오시기 전에<br><span>스카이스키샵</span>을<br>먼저 둘러보세요</h2>
-	<div class="sv_stage">
+	<p class="sv_kicker" data-aos="fade-up">매장 미리보기</p>
+	<h2 data-aos="fade-up" data-aos-delay="100">오시기 전에<br><span>스카이스키샵</span>을<br>먼저 둘러보세요</h2>
+	<div class="sv_stage" data-aos="fade-up" data-aos-delay="200">
 		<div class="sv_frame">
 			<!-- 영상을 바꿀 때는 data-youtube-id와 썸네일 주소의 영상 ID만 바꾸면 됩니다. -->
 			<div id="sky_video_player" class="sv_player" data-youtube-id="VbfU9kwz-5g"></div>
@@ -522,6 +522,12 @@ $(function() {
 
 <script src="theme/sky2023/js/m.main.js"></script>
 <script src="theme/sky2023/js/store_video.js"></script>
+<script>
+// 스크롤하면 글이 아래에서 올라오며 나타나는 효과(PC 메인과 같은 설정). data-aos가 붙은 요소에만 적용된다.
+$(function(){
+	AOS.init({ easing: 'ease-in-out-sine', duration:800, once : true });
+});
+</script>
 
 
 	</div>
