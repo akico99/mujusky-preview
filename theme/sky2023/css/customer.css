@@ -483,16 +483,14 @@ height:45px;
 #sky_diff .sd_desc { max-width:600px; margin:40px auto 48px; font-size:22px; line-height:36px; color:rgba(255,255,255,.85); }
 #sky_diff .sd_btn { display:inline-block; padding:13px 44px; border-radius:40px; background:#fff; color:#152357; font-size:20px; font-weight:500; }
 
-/* 매장 영상(유튜브 쇼츠) — 왼쪽 제목, 오른쪽 세로 영상 */
-#sky_video { padding:20px 0; background:#152357; color:#fff; overflow:hidden; }
-#sky_video .container { display:flex; align-items:center; justify-content:center; gap:120px; }
-#sky_video .sv_text { width:600px; }
+/* 매장 영상(유튜브 가로 영상) — 가운데 제목 아래 16:9 영상 */
+#sky_video { padding:30px 0 120px; background:#152357; color:#fff; overflow:hidden; text-align:center; }
 #sky_video .sv_kicker { display:inline-block; margin-bottom:32px; padding:7px 22px; border:1px solid rgba(255,255,255,.45); border-radius:30px; font-size:20px; }
 #sky_video h2 { font-size:72px; font-weight:700; line-height:94px; letter-spacing:-1px; }
 #sky_video h2 span { color:#0096eb; }
-#sky_video .sv_stage { flex-shrink:0; padding:6px; border-radius:42px; background:#0b1233; box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.15); }
-/* 고정 상단 메뉴(100px)·하단 셀프견적 바(100px)·위아래 여백(40px)·틀 테두리(12px)를 뺀 화면 높이에 맞춘다. */
-#sky_video .sv_frame { position:relative; width:clamp(320px, calc((100vh - 252px) * 9 / 16), 500px); aspect-ratio:9/16; overflow:hidden; border-radius:36px; background:#000; }
+#sky_video .sv_stage { width:fit-content; margin:56px auto 0; padding:6px; border-radius:30px; background:#0b1233; box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.15); }
+/* 가로 영상이 고정 상단 메뉴(100px)와 하단 셀프견적 바(100px) 사이에 다 보이도록, 위아래 여백(40px)·틀 테두리(12px)를 뺀 화면 높이로 너비를 정한다(최대 1188px). */
+#sky_video .sv_frame { position:relative; width:clamp(640px, calc((100vh - 252px) * 16 / 9), 1188px); aspect-ratio:16/9; overflow:hidden; border-radius:24px; background:#000; }
 #sky_video .sv_player, #sky_video .sv_frame iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
 #sky_video .sv_poster { position:absolute; top:0; left:0; z-index:1; width:100%; height:100%; object-fit:cover; cursor:pointer; transition:opacity .45s ease; }
 #sky_video.is-ready .sv_poster { opacity:0; pointer-events:none; }
