@@ -215,10 +215,8 @@ $(function() {
 		</div>
 		<div class="sv_stage" data-aos="fade-up" data-aos-delay="300">
 			<div class="sv_frame">
-				<!-- 영상을 바꿀 때는 data-youtube-id와 썸네일 주소의 영상 ID만 바꾸면 됩니다. -->
-				<div id="sky_video_player" class="sv_player" data-youtube-id="VbfU9kwz-5g"></div>
-				<img id="sky_video_poster" class="sv_poster" src="https://i.ytimg.com/vi/VbfU9kwz-5g/oar2.jpg" alt="" loading="lazy">
-				<a class="sv_ytlink" href="https://youtube.com/shorts/VbfU9kwz-5g" target="_blank" rel="noopener">유튜브에서 보기</a>
+				<!-- 영상을 바꿀 때는 src(영상 파일)와 poster(표지 그림)만 바꾸면 됩니다. -->
+				<video id="sky_video_player" class="sv_player" src="theme/sky2023/video/store_tour.mp4" poster="theme/sky2023/video/store_tour_poster.jpg" muted loop playsinline preload="none" controls controlslist="nodownload" title="스카이스키샵 매장 둘러보기 영상"></video>
 			</div>
 		</div>
 	</div>

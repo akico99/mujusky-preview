@@ -493,8 +493,4 @@ height:45px;
 #sky_video .sv_stage { flex-shrink:0; padding:6px; border-radius:42px; background:#0b1233; box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.15); }
 /* 고정 상단 메뉴(100px)·하단 셀프견적 바(100px)·위아래 여백(40px)·틀 테두리(12px)를 뺀 화면 높이에 맞춘다. */
 #sky_video .sv_frame { position:relative; width:clamp(320px, calc((100vh - 252px) * 9 / 16), 500px); aspect-ratio:9/16; overflow:hidden; border-radius:36px; background:#000; }
-#sky_video .sv_player, #sky_video .sv_frame iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
-#sky_video .sv_poster { position:absolute; top:0; left:0; z-index:1; width:100%; height:100%; object-fit:cover; cursor:pointer; transition:opacity .45s ease; }
-#sky_video.is-ready .sv_poster { opacity:0; pointer-events:none; }
-#sky_video .sv_ytlink { display:none; position:absolute; z-index:2; left:50%; bottom:20px; padding:8px 20px; border-radius:30px; background:rgba(0,0,0,.7); color:#fff; font-size:15px; white-space:nowrap; transform:translateX(-50%); }
-#sky_video.is-error .sv_ytlink { display:block; }
+#sky_video .sv_player { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; background:#000; }
