@@ -1,7 +1,7 @@
-/* 스카이스키샵 개선판 — 세트 견적과 예약 신청
- * 세트 가격은 실제 셀프견적 계산기(mujusky.co.kr/selfcalc) 단가의 합과 같다(2026-12-16 확인).
- *   풀세트 = 장비 + 신상의류 + 헬멧·고글, 프리미엄 풀세트 = 장비 + 프리미엄의류 + 헬멧·고글
+/* 스카이스키샵 개선판 — 품목별 요금 계산과 예약 신청
+ * 단가는 실제 셀프견적 계산기(mujusky.co.kr/selfcalc)와 같다(2026-12-16 확인). 장비·의류·안전장비·리프트권은 1인당, 강습은 강사 1명당.
  * 리프트 정가는 매장 리프트 가격표 이미지 기준. 미리보기라 예약 신청 내용은 어디에도 보내지 않는다.
+ * index.html은 이 화면 안의 예약 신청(#booking)을, board.html은 계산 내용 복사(#copy-quote)와 기존 게시판 링크를 쓴다.
  */
 (function () {
     // 리프트권 1인 요금 [주중, 주말]
@@ -11,7 +11,8 @@
         6: { adult: [61000, 71000], child: [48000, 56000], adultList: [83000, 97000], childList: [66000, 77000] }
     };
     var WEEKDAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
-    var EMPTY_TEXT = '세트를 고르면 여기에 더해집니다.';
+    var EMPTY_TEXT = '품목을 고르면 여기에 더해집니다.';
+    var COPY_TEXT = '계산 내용 복사';
     var state = { day: 0, hours: 6, total: 0, lines: [] };
 
     var quoteForm = document.getElementById('quote-form');
@@ -29,6 +30,7 @@
     var booking = document.getElementById('booking');
     var bookingError = document.getElementById('booking-error');
     var bookingDone = document.getElementById('booking-done');
+    var copyButton = document.getElementById('copy-quote');
 
     function won(amount) {
         return amount.toLocaleString('ko-KR') + '원';
@@ -65,7 +67,9 @@
         rows.forEach(function (row) {
             var count = countOf(row);
             var price = unitPrice(row);
-            row.querySelector('[data-price-label]').textContent = won(price);
+            row.querySelector('[data-price-label]').textContent = (row.getAttribute('data-unit') || '1인당') + ' ' + won(price);
+            var listLabel = row.querySelector('[data-list-label]');
+            if (listLabel) listLabel.textContent = won(listPrice(row));
             row.classList.toggle('is-active', count > 0);
             if (count === 0) return;
             var name = row.getAttribute('data-name');
@@ -98,8 +102,12 @@
         summaryTotal.textContent = won(total);
         summarySave.hidden = listTotal <= total;
         summarySave.textContent = '리프트권 정가보다 ' + won(listTotal - total) + ' 저렴합니다';
-        openBooking.disabled = total === 0;
-        bottomMain.textContent = total > 0 ? won(total) + ' · 예약 신청' : '세트 견적·예약';
+        if (openBooking) openBooking.disabled = total === 0;
+        if (bottomMain) bottomMain.textContent = total > 0 ? won(total) + ' · 예약 신청' : '요금 계산·예약';
+        if (copyButton) {
+            copyButton.disabled = total === 0;
+            copyButton.textContent = COPY_TEXT;
+        }
     }
 
     function setPressed(buttons, attribute, value) {
@@ -148,35 +156,23 @@
     quoteForm.addEventListener('input', render);
     quoteForm.addEventListener('submit', function (event) { event.preventDefault(); });
 
-    // 리프트권 섹션: 주중/주말에 맞춰 정가, 할인가, 할인율, 절약액을 다시 채운다.
-    // 할인율은 실제보다 크게 말하지 않도록 내림한다.
-    var liftDayButtons = document.querySelectorAll('[data-lift-day]');
-    var liftCards = document.querySelectorAll('[data-lift-hours]');
+    render();
 
-    function renderLiftCards(day) {
-        liftCards.forEach(function (card) {
-            var lift = LIFT[card.getAttribute('data-lift-hours')];
-            var adult = lift.adult[day];
-            var adultList = lift.adultList[day];
-            var values = {
-                adultList: won(adultList),
-                off: Math.floor((adultList - adult) / adultList * 100) + '% 할인',
-                adult: adult.toLocaleString('ko-KR'),
-                save: won(adultList - adult),
-                childList: won(lift.childList[day]),
-                child: won(lift.child[day])
-            };
-            card.querySelectorAll('[data-lift-field]').forEach(function (field) {
-                field.textContent = values[field.getAttribute('data-lift-field')];
+    // 기존 게시판 버전(board.html): 계산 내용을 복사해 게시판 '기타사항'에 붙여 넣게 한다.
+    if (copyButton) {
+        copyButton.addEventListener('click', function () {
+            var lines = state.lines.map(function (line) { return line.name + ' × ' + line.count + ' = ' + won(line.amount); });
+            var text = ['[스카이스키샵 요금 계산]', summaryMeta.textContent].concat(lines, ['합계 ' + won(state.total)]).join('\n');
+            navigator.clipboard.writeText(text).then(function () {
+                copyButton.textContent = '복사했습니다. 게시판 기타사항에 붙여 넣어 주세요.';
+            }, function () {
+                window.prompt('아래 내용을 복사해 주세요.', text);
             });
         });
-        setPressed(liftDayButtons, 'data-lift-day', day);
     }
-    liftDayButtons.forEach(function (button) {
-        button.addEventListener('click', function () { renderLiftCards(Number(button.getAttribute('data-lift-day'))); });
-    });
 
-    // 예약 신청
+    // 예약 신청(index.html에만 있음)
+    if (!booking) return;
     var nameInput = document.getElementById('booking-name');
     var phoneInput = document.getElementById('booking-phone');
     var timeSelect = document.getElementById('booking-time');
@@ -219,7 +215,7 @@
         var phoneDigits = String(data.get('phone') || '').replace(/\D/g, '');
         var problems = [
             [!dateInput.value, '이용 날짜를 골라 주세요.', dateInput],
-            [state.total === 0, '세트를 하나 이상 골라 주세요.', quoteForm.querySelector('.stepper button')],
+            [state.total === 0, '품목을 하나 이상 골라 주세요.', quoteForm.querySelector('.stepper button')],
             [!name, '예약자 이름을 적어 주세요.', nameInput],
             [!/^01\d{8,9}$/.test(phoneDigits), '연락처를 010-0000-0000 형식으로 적어 주세요.', phoneInput],
             [!data.get('time'), '매장 방문 시간을 골라 주세요.', timeSelect],
@@ -255,7 +251,5 @@
         bookingDone.hidden = false;
         bookingDone.focus();
     });
-
-    render();
 })();
 
