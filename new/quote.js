@@ -148,6 +148,34 @@
     quoteForm.addEventListener('input', render);
     quoteForm.addEventListener('submit', function (event) { event.preventDefault(); });
 
+    // 리프트권 섹션: 주중/주말에 맞춰 정가, 할인가, 할인율, 절약액을 다시 채운다.
+    // 할인율은 실제보다 크게 말하지 않도록 내림한다.
+    var liftDayButtons = document.querySelectorAll('[data-lift-day]');
+    var liftCards = document.querySelectorAll('[data-lift-hours]');
+
+    function renderLiftCards(day) {
+        liftCards.forEach(function (card) {
+            var lift = LIFT[card.getAttribute('data-lift-hours')];
+            var adult = lift.adult[day];
+            var adultList = lift.adultList[day];
+            var values = {
+                adultList: won(adultList),
+                off: Math.floor((adultList - adult) / adultList * 100) + '% 할인',
+                adult: adult.toLocaleString('ko-KR'),
+                save: won(adultList - adult),
+                childList: won(lift.childList[day]),
+                child: won(lift.child[day])
+            };
+            card.querySelectorAll('[data-lift-field]').forEach(function (field) {
+                field.textContent = values[field.getAttribute('data-lift-field')];
+            });
+        });
+        setPressed(liftDayButtons, 'data-lift-day', day);
+    }
+    liftDayButtons.forEach(function (button) {
+        button.addEventListener('click', function () { renderLiftCards(Number(button.getAttribute('data-lift-day'))); });
+    });
+
     // 예약 신청
     var nameInput = document.getElementById('booking-name');
     var phoneInput = document.getElementById('booking-phone');
