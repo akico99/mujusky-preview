@@ -68,16 +68,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-inner { padding: 0 0 40px; }
 .hero-photo { position: relative; height: min(56svh, 460px); min-height: 360px; margin: 0; overflow: hidden; background: #1c2233; }
 .hero-photo::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(13,24,56,0) 55%, var(--navy-deep) 100%); pointer-events: none; }
-.hero-look { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; opacity: 0; animation: look-fade 20s infinite; }
+.hero-look { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; opacity: 0; animation-duration: 20s; animation-iteration-count: infinite; }
+.hero-look:nth-of-type(1) { opacity: 1; }
+/* 사진 2~4번은 페이지를 다 받은 뒤 불러오고, 모두 받으면(.is-rotating) 번갈아 보이기 시작한다. */
+@media (prefers-reduced-motion: no-preference) {
+	.hero-photo.is-rotating .hero-look { animation-name: look-fade; }
+}
 .hero-look:nth-of-type(1) { animation-delay: -1s; }
 .hero-look:nth-of-type(2) { animation-delay: 4s; }
 .hero-look:nth-of-type(3) { animation-delay: 9s; }
 .hero-look:nth-of-type(4) { animation-delay: 14s; }
 @keyframes look-fade { 0% { opacity: 0; } 5% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-	.hero-look { animation: none; }
-	.hero-look:nth-of-type(1) { opacity: 1; }
-}
 .hero-rating { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: rgba(13,24,56,.62); color: var(--white); font-size: 13px; text-decoration: none; backdrop-filter: blur(4px); }
 .hero-rating span { color: #ffd166; font-weight: 700; }
 .hero-photo-caption { position: absolute; right: 14px; top: 14px; z-index: 3; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.14); color: rgba(255,255,255,.9); font-size: 12px; }

@@ -45,9 +45,9 @@
 	<div class="wrap hero-inner">
 		<div class="hero-photo">
 			<img class="hero-look" src="img/hero-01.jpg" alt="파랑·흰색 배색 보드복" width="800" height="1300" fetchpriority="high">
-			<img class="hero-look" src="img/hero-02.jpg" alt="버건디 보드복 상하의" width="800" height="1300">
-			<img class="hero-look" src="img/hero-03.jpg" alt="흰색 보드복 상하의" width="800" height="1300">
-			<img class="hero-look" src="img/hero-04.jpg" alt="하늘색 보드복 상하의" width="800" height="1300">
+			<img class="hero-look" data-src="img/hero-02.jpg" alt="버건디 보드복 상하의" width="800" height="1300">
+			<img class="hero-look" data-src="img/hero-03.jpg" alt="흰색 보드복 상하의" width="800" height="1300">
+			<img class="hero-look" data-src="img/hero-04.jpg" alt="하늘색 보드복 상하의" width="800" height="1300">
 			<a class="hero-rating" href="https://m.place.naver.com/place/11590790/review/visitor" target="_blank" rel="noopener"><span>★ 4.96</span> 네이버 리뷰 621건</a>
 			<p class="hero-photo-caption">26/27 렌탈 의류</p>
 		</div>
@@ -528,6 +528,21 @@
 	<a class="bottom-main" id="bottom-main" href="#quote">세트 견적·예약</a>
 </nav>
 
+<script>
+// 첫 화면 사진 2~4번은 페이지를 다 받은 뒤에 불러와 첫 화면 표시를 늦추지 않는다. 모두 받으면 사진 전환을 시작한다.
+window.addEventListener('load', function () {
+	var heroPhoto = document.querySelector('.hero-photo');
+	var laterPhotos = heroPhoto.querySelectorAll('img[data-src]');
+	var remaining = laterPhotos.length;
+	laterPhotos.forEach(function (photo) {
+		photo.addEventListener('load', function () {
+			remaining--;
+			if (remaining === 0) heroPhoto.classList.add('is-rotating');
+		});
+		photo.src = photo.getAttribute('data-src');
+	});
+});
+</script>
 <script src="quote.js"></script>
 <script src="video.js"></script>
 </body>
