@@ -502,7 +502,8 @@ height:45px;
 #section01.hero-a .container { z-index:3; top:auto; bottom:190px; left:max(56px, calc(50% - 600px)); width:min(1000px, calc(100vw - 240px)); margin-left:0; text-align:left; }
 #section01.hero-a .txt-box p { display:flex; align-items:center; gap:16px; margin:0 0 24px; font-size:clamp(24px, 2.1vw, 30px); font-weight:500; letter-spacing:.02em; }
 #section01.hero-a .txt-box p::before { content:""; width:48px; height:2px; background:#4fc3ff; }
-#section01.hero-a .main-copy { font-size:clamp(50px, 5vw, 74px); font-weight:800; line-height:1.24; letter-spacing:-.035em; word-break:keep-all; text-shadow:0 2px 24px rgba(0,0,0,.2); }
+/* 굵은 글자(본문·타이핑)는 2026-12-21 요청으로 clamp(50px, 5vw, 74px)의 85% */
+#section01.hero-a .main-copy { font-size:clamp(42.5px, 4.25vw, 62.9px); font-weight:800; line-height:1.24; letter-spacing:-.035em; word-break:keep-all; text-shadow:0 2px 24px rgba(0,0,0,.2); }
 /* 타이핑 문구는 \n 자리에서만 줄을 바꾸고(pre), 두 줄 높이를 미리 잡아 문구가 바뀔 때 글자 묶음이 위아래로 흔들리지 않게 한다. */
 #section01.hero-a #typing { display:block; min-height:2.48em; margin-top:8px; color:#5cc8ff; white-space:pre; }
 #section01.hero-a #typing::after { content:""; display:inline-block; width:3px; height:.86em; margin-left:6px; vertical-align:-.06em; background:currentColor; animation:hero-caret 1s steps(1) infinite; }
