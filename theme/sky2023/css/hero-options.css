@@ -1,0 +1,85 @@
+/* 스카이 초기 미리보기 첫 화면(#section01) 시안 A·B·C — 문구와 타이핑 효과는 그대로, 글자가 사진 위에서 잘 읽히게 배치와 바탕만 바꾼다.
+ * PC 페이지는 #section01.hero-a / hero-b / hero-c, 휴대폰 페이지는 hero-a-m / hero-b-m / hero-c-m. 확정되면 고른 시안만 customer.css·m.customer.css로 옮긴다. */
+
+/* 공통: 타이핑 줄 끝에 깜빡이는 커서 */
+#section01[class*="hero-"] #typing::after { content: ""; display: inline-block; width: 3px; height: .86em; margin-left: 6px; vertical-align: -.06em; background: currentColor; animation: hero-caret 1s steps(1) infinite; }
+@keyframes hero-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #section01[class*="hero-"] #typing::after { animation: none; } }
+#section01[class*="hero-"] .bx-pager.bx-default-pager a { text-indent: -9999px; }
+/* 휴대폰: '위해' 한 단어만 다음 줄로 넘어가지 않도록 줄 길이를 고르게 나눈다(문구는 그대로). */
+#section01[class*="hero-"] .main-copy { word-break: keep-all; text-wrap: balance; }
+
+/* ===== A. 왼쪽 아래 정렬 + 어두운 그라데이션 ===== */
+#section01.hero-a::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
+	background: linear-gradient(90deg, rgba(9,17,46,.84) 0%, rgba(9,17,46,.56) 36%, rgba(9,17,46,0) 66%), linear-gradient(0deg, rgba(9,17,46,.6) 0%, rgba(9,17,46,0) 44%); }
+#section01.hero-a .container { z-index: 3; top: auto; bottom: 200px; left: max(56px, calc(50% - 600px)); width: 780px; margin-left: 0; text-align: left; }
+#section01.hero-a .txt-box p { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 22px; font-weight: 500; letter-spacing: .02em; }
+#section01.hero-a .txt-box p::before { content: ""; width: 40px; height: 2px; background: #4fc3ff; }
+#section01.hero-a .main-copy { font-size: 60px; font-weight: 800; line-height: 1.24; letter-spacing: -.035em; text-shadow: 0 2px 24px rgba(0,0,0,.2); }
+#section01.hero-a #typing { display: block; min-height: 1.24em; margin-top: 6px; color: #5cc8ff; white-space: nowrap; }
+#section01.hero-a .bx-wrapper .bx-pager { z-index: 4; bottom: 136px; left: max(56px, calc(50% - 600px)); width: auto; padding: 0; text-align: left; }
+#section01.hero-a .bx-pager.bx-default-pager a { width: 36px; height: 3px; margin: 0 6px 0 0; border-radius: 2px; background: rgba(255,255,255,.4); }
+#section01.hero-a .bx-pager.bx-default-pager a.active, #section01.hero-a .bx-pager.bx-default-pager a:hover { background: #fff; }
+
+#section01.hero-a-m::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
+	background: linear-gradient(0deg, rgba(9,17,46,.9) 0%, rgba(9,17,46,.58) 36%, rgba(9,17,46,0) 64%); }
+#section01.hero-a-m .container { z-index: 3; top: auto; bottom: 58px; left: 22px; width: calc(100% - 92px); text-align: left; }
+#section01.hero-a-m .txt-box p { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 15px; font-weight: 500; }
+#section01.hero-a-m .txt-box p::before { content: ""; width: 24px; height: 2px; background: #4fc3ff; }
+#section01.hero-a-m .main-copy { font-size: 25px; font-weight: 800; line-height: 1.32; letter-spacing: -.04em; }
+#section01.hero-a-m #typing { display: block; min-height: 2.64em; margin-top: 4px; color: #5cc8ff; }
+#section01.hero-a-m .bx-wrapper .bx-pager { z-index: 4; bottom: 26px; left: 22px; width: auto; padding: 0; text-align: left; }
+#section01.hero-a-m .bx-pager.bx-default-pager a { width: 18px; height: 3px; margin: 0 4px 0 0; border-radius: 2px; background: rgba(255,255,255,.4); }
+#section01.hero-a-m .bx-pager.bx-default-pager a.active { background: #fff; }
+
+/* ===== B. 남색 글자 칸 + 사진 나눔 (사진 위에 글자를 올리지 않음) ===== */
+#section01.hero-b { background: #152357; }
+#section01.hero-b .bx-wrapper { width: 50%; margin: 0 0 0 50% !important; }
+#section01.hero-b li { background-size: cover !important; background-position: center 30% !important; }
+#section01.hero-b .container { z-index: 3; top: 0; left: 0; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; width: 50%; height: 100%; margin-left: 0; padding: 100px 40px 100px max(56px, calc(50vw - 600px)); text-align: left; }
+#section01.hero-b .txt-box p { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #8fd3ff; font-size: 20px; font-weight: 500; letter-spacing: .02em; }
+#section01.hero-b .txt-box p strong { color: #fff; font-weight: 700; }
+#section01.hero-b .main-copy { font-size: clamp(34px, 2.85vw, 44px); font-weight: 800; line-height: 1.4; letter-spacing: -.04em; text-wrap: nowrap; }
+#section01.hero-b #typing { display: inline-block; min-height: 1.4em; margin-top: 4px; padding: 0 4px; background: linear-gradient(transparent 60%, rgba(0,150,235,.8) 60%); font-size: .9em; white-space: nowrap; }
+#section01.hero-b .bx-wrapper .bx-pager { z-index: 4; bottom: 136px; }
+#section01.hero-b .bx-pager.bx-default-pager a { width: 9px; height: 9px; margin: 0 5px; background: rgba(255,255,255,.55); }
+#section01.hero-b .bx-pager.bx-default-pager a.active { background: #fff; }
+
+/* 휴대폰: 사진은 위, 글자는 사진 아래 남색 칸(슬라이더 높이 계산을 건드리지 않도록 글자 칸을 사진 아래에 붙인다). */
+/* 휴대폰: 사진은 위(정사각형에 가깝게 잘라 글자 칸이 첫 화면 안에 들어오게), 글자는 사진 아래 남색 칸. */
+#section01.hero-b-m { padding-bottom: 196px; background: #152357; }
+#section01.hero-b-m .bx-wrapper { margin-bottom: 0 !important; }
+#section01.hero-b-m .bx-viewport, #section01.hero-b-m .bxslider li { height: 118vw !important; }
+#section01.hero-b-m .bxslider li img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+#section01.hero-b-m .container { top: auto; bottom: 0; left: 0; box-sizing: border-box; width: 100%; height: 196px; padding: 24px 72px 0 22px; text-align: left; }
+#section01.hero-b-m .txt-box p { margin: 0 0 10px; color: #8fd3ff; font-size: 15px; font-weight: 500; }
+#section01.hero-b-m .txt-box p strong { color: #fff; font-weight: 700; }
+#section01.hero-b-m .main-copy { font-size: 24px; font-weight: 800; line-height: 1.4; letter-spacing: -.04em; }
+#section01.hero-b-m #typing { padding: 0 3px; background: linear-gradient(transparent 60%, rgba(0,150,235,.8) 60%); font-size: 21px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#section01.hero-b-m .bx-wrapper .bx-pager { bottom: 14px; }
+#section01.hero-b-m .bx-pager.bx-default-pager a { width: 7px; height: 7px; background: rgba(255,255,255,.55); }
+#section01.hero-b-m .bx-pager.bx-default-pager a.active { background: #fff; }
+
+/* ===== C. 가운데 큰 글씨 + 파란 상자 안에서 타이핑 ===== */
+#section01.hero-c::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
+	background: radial-gradient(ellipse at 50% 48%, rgba(9,17,46,.66) 0%, rgba(9,17,46,.42) 58%, rgba(9,17,46,.55) 100%); }
+#section01.hero-c .container { z-index: 3; top: 270px; }
+#section01.hero-c .txt-box p { display: inline-flex; align-items: center; gap: 16px; margin: 0 0 26px; font-size: 24px; font-weight: 500; letter-spacing: .04em; }
+#section01.hero-c .txt-box p::before, #section01.hero-c .txt-box p::after { content: ""; width: 44px; height: 1px; background: rgba(255,255,255,.7); }
+#section01.hero-c .main-copy { font-size: 62px; font-weight: 800; line-height: 1.3; letter-spacing: -.035em; }
+#section01.hero-c #typing { display: inline-block; min-width: .6em; margin-top: 18px; padding: 4px 24px 8px; border-radius: 12px; background: #0096eb; line-height: 1.25; box-shadow: 0 14px 30px rgba(0,60,120,.35); }
+#section01.hero-c .bx-wrapper .bx-pager { z-index: 4; bottom: 136px; }
+#section01.hero-c .bx-pager.bx-default-pager a { width: 36px; height: 3px; margin: 0 4px; border-radius: 2px; background: rgba(255,255,255,.4); }
+#section01.hero-c .bx-pager.bx-default-pager a.active { background: #fff; }
+
+#section01.hero-c-m::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
+	background: linear-gradient(0deg, rgba(9,17,46,.7) 0%, rgba(9,17,46,.45) 45%, rgba(9,17,46,.3) 100%); }
+#section01.hero-c-m .container { z-index: 3; top: 44%; left: 20px; width: calc(100% - 84px); }
+#section01.hero-c-m .txt-box p { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+#section01.hero-c-m .txt-box p::before, #section01.hero-c-m .txt-box p::after { content: ""; width: 22px; height: 1px; background: rgba(255,255,255,.7); }
+#section01.hero-c-m .main-copy { font-size: 25px; font-weight: 800; line-height: 1.32; letter-spacing: -.04em; }
+#section01.hero-c-m .main-copy br + #typing { margin-top: 0; }
+#section01.hero-c-m #typing { padding: 3px 11px 5px; border-radius: 8px; background: #0096eb; font-size: 20px; line-height: 2.05; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#section01.hero-c-m .bx-pager.bx-default-pager a { width: 18px; height: 3px; margin: 0 3px; border-radius: 2px; background: rgba(255,255,255,.4); }
+#section01.hero-c-m .bx-pager.bx-default-pager a.active { background: #fff; }
+
