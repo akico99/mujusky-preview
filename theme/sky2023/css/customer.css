@@ -496,3 +496,17 @@ height:45px;
 #sky_video.is-ready .sv_poster { opacity:0; pointer-events:none; }
 #sky_video .sv_ytlink { display:none; position:absolute; z-index:2; left:50%; bottom:20px; padding:8px 20px; border-radius:30px; background:rgba(0,0,0,.7); color:#fff; font-size:15px; white-space:nowrap; transform:translateX(-50%); }
 #sky_video.is-error .sv_ytlink { display:block; }
+
+/* 첫 화면 문구 A안(2026-12-21 확정): 문구와 타이핑은 그대로, 글자를 왼쪽 아래로 옮기고 그 부분만 남색 그라데이션으로 어둡게 해 사진 위에서도 잘 읽히게 한다. */
+#section01.hero-a::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; z-index:1; pointer-events:none; background:linear-gradient(90deg, rgba(9,17,46,.84) 0%, rgba(9,17,46,.56) 36%, rgba(9,17,46,0) 66%), linear-gradient(0deg, rgba(9,17,46,.6) 0%, rgba(9,17,46,0) 44%); }
+#section01.hero-a .container { z-index:3; top:auto; bottom:200px; left:max(56px, calc(50% - 600px)); width:780px; margin-left:0; text-align:left; }
+#section01.hero-a .txt-box p { display:flex; align-items:center; gap:14px; margin:0 0 22px; font-size:22px; font-weight:500; letter-spacing:.02em; }
+#section01.hero-a .txt-box p::before { content:""; width:40px; height:2px; background:#4fc3ff; }
+#section01.hero-a .main-copy { font-size:clamp(44px, 4.2vw, 60px); font-weight:800; line-height:1.24; letter-spacing:-.035em; word-break:keep-all; text-shadow:0 2px 24px rgba(0,0,0,.2); }
+#section01.hero-a #typing { display:block; min-height:1.24em; margin-top:6px; color:#5cc8ff; white-space:nowrap; }
+#section01.hero-a #typing::after { content:""; display:inline-block; width:3px; height:.86em; margin-left:6px; vertical-align:-.06em; background:currentColor; animation:hero-caret 1s steps(1) infinite; }
+@keyframes hero-caret { 50% { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { #section01.hero-a #typing::after { animation:none; } }
+#section01.hero-a .bx-wrapper .bx-pager { z-index:4; bottom:136px; left:max(56px, calc(50% - 600px)); width:auto; padding:0; text-align:left; }
+#section01.hero-a .bx-pager.bx-default-pager a { width:36px; height:3px; margin:0 6px 0 0; border-radius:2px; background:rgba(255,255,255,.4); text-indent:-9999px; }
+#section01.hero-a .bx-pager.bx-default-pager a.active, #section01.hero-a .bx-pager.bx-default-pager a:hover { background:#fff; }

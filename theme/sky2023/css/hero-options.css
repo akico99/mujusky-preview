@@ -1,5 +1,6 @@
 /* 스카이 초기 미리보기 첫 화면(#section01) 시안 A·B·C — 문구와 타이핑 효과는 그대로, 글자가 사진 위에서 잘 읽히게 배치와 바탕만 바꾼다.
- * PC 페이지는 #section01.hero-a / hero-b / hero-c, 휴대폰 페이지는 hero-a-m / hero-b-m / hero-c-m. 확정되면 고른 시안만 customer.css·m.customer.css로 옮긴다. */
+ * PC 페이지는 #section01.hero-a / hero-b / hero-c, 휴대폰 페이지는 hero-a-m / hero-b-m / hero-c-m.
+ * 2026-12-21 A안 확정: A 규칙은 customer.css(PC)·m.customer.css(휴대폰)로 옮겼다. 이 파일에는 비교용 B·C 시안만 남는다. */
 
 /* 공통: 타이핑 줄 끝에 깜빡이는 커서 */
 #section01[class*="hero-"] #typing::after { content: ""; display: inline-block; width: 3px; height: .86em; margin-left: 6px; vertical-align: -.06em; background: currentColor; animation: hero-caret 1s steps(1) infinite; }
@@ -8,29 +9,6 @@
 #section01[class*="hero-"] .bx-pager.bx-default-pager a { text-indent: -9999px; }
 /* 휴대폰: '위해' 한 단어만 다음 줄로 넘어가지 않도록 줄 길이를 고르게 나눈다(문구는 그대로). */
 #section01[class*="hero-"] .main-copy { word-break: keep-all; text-wrap: balance; }
-
-/* ===== A. 왼쪽 아래 정렬 + 어두운 그라데이션 ===== */
-#section01.hero-a::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
-	background: linear-gradient(90deg, rgba(9,17,46,.84) 0%, rgba(9,17,46,.56) 36%, rgba(9,17,46,0) 66%), linear-gradient(0deg, rgba(9,17,46,.6) 0%, rgba(9,17,46,0) 44%); }
-#section01.hero-a .container { z-index: 3; top: auto; bottom: 200px; left: max(56px, calc(50% - 600px)); width: 780px; margin-left: 0; text-align: left; }
-#section01.hero-a .txt-box p { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 22px; font-weight: 500; letter-spacing: .02em; }
-#section01.hero-a .txt-box p::before { content: ""; width: 40px; height: 2px; background: #4fc3ff; }
-#section01.hero-a .main-copy { font-size: 60px; font-weight: 800; line-height: 1.24; letter-spacing: -.035em; text-shadow: 0 2px 24px rgba(0,0,0,.2); }
-#section01.hero-a #typing { display: block; min-height: 1.24em; margin-top: 6px; color: #5cc8ff; white-space: nowrap; }
-#section01.hero-a .bx-wrapper .bx-pager { z-index: 4; bottom: 136px; left: max(56px, calc(50% - 600px)); width: auto; padding: 0; text-align: left; }
-#section01.hero-a .bx-pager.bx-default-pager a { width: 36px; height: 3px; margin: 0 6px 0 0; border-radius: 2px; background: rgba(255,255,255,.4); }
-#section01.hero-a .bx-pager.bx-default-pager a.active, #section01.hero-a .bx-pager.bx-default-pager a:hover { background: #fff; }
-
-#section01.hero-a-m::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
-	background: linear-gradient(0deg, rgba(9,17,46,.9) 0%, rgba(9,17,46,.58) 36%, rgba(9,17,46,0) 64%); }
-#section01.hero-a-m .container { z-index: 3; top: auto; bottom: 58px; left: 22px; width: calc(100% - 92px); text-align: left; }
-#section01.hero-a-m .txt-box p { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 15px; font-weight: 500; }
-#section01.hero-a-m .txt-box p::before { content: ""; width: 24px; height: 2px; background: #4fc3ff; }
-#section01.hero-a-m .main-copy { font-size: 25px; font-weight: 800; line-height: 1.32; letter-spacing: -.04em; }
-#section01.hero-a-m #typing { display: block; min-height: 2.64em; margin-top: 4px; color: #5cc8ff; }
-#section01.hero-a-m .bx-wrapper .bx-pager { z-index: 4; bottom: 26px; left: 22px; width: auto; padding: 0; text-align: left; }
-#section01.hero-a-m .bx-pager.bx-default-pager a { width: 18px; height: 3px; margin: 0 4px 0 0; border-radius: 2px; background: rgba(255,255,255,.4); }
-#section01.hero-a-m .bx-pager.bx-default-pager a.active { background: #fff; }
 
 /* ===== B. 남색 글자 칸 + 사진 나눔 (사진 위에 글자를 올리지 않음) ===== */
 #section01.hero-b { background: #152357; }
