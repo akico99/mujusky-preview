@@ -499,11 +499,12 @@ height:45px;
 
 /* 첫 화면 문구 A안(2026-12-21 확정): 문구와 타이핑은 그대로, 글자를 왼쪽 아래로 옮기고 그 부분만 남색 그라데이션으로 어둡게 해 사진 위에서도 잘 읽히게 한다. */
 #section01.hero-a::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; z-index:1; pointer-events:none; background:linear-gradient(90deg, rgba(9,17,46,.84) 0%, rgba(9,17,46,.56) 36%, rgba(9,17,46,0) 66%), linear-gradient(0deg, rgba(9,17,46,.6) 0%, rgba(9,17,46,0) 44%); }
-#section01.hero-a .container { z-index:3; top:auto; bottom:200px; left:max(56px, calc(50% - 600px)); width:780px; margin-left:0; text-align:left; }
-#section01.hero-a .txt-box p { display:flex; align-items:center; gap:14px; margin:0 0 22px; font-size:22px; font-weight:500; letter-spacing:.02em; }
-#section01.hero-a .txt-box p::before { content:""; width:40px; height:2px; background:#4fc3ff; }
-#section01.hero-a .main-copy { font-size:clamp(44px, 4.2vw, 60px); font-weight:800; line-height:1.24; letter-spacing:-.035em; word-break:keep-all; text-shadow:0 2px 24px rgba(0,0,0,.2); }
-#section01.hero-a #typing { display:block; min-height:1.24em; margin-top:6px; color:#5cc8ff; white-space:nowrap; }
+#section01.hero-a .container { z-index:3; top:auto; bottom:190px; left:max(56px, calc(50% - 600px)); width:min(1000px, calc(100vw - 240px)); margin-left:0; text-align:left; }
+#section01.hero-a .txt-box p { display:flex; align-items:center; gap:16px; margin:0 0 24px; font-size:clamp(24px, 2.1vw, 30px); font-weight:500; letter-spacing:.02em; }
+#section01.hero-a .txt-box p::before { content:""; width:48px; height:2px; background:#4fc3ff; }
+#section01.hero-a .main-copy { font-size:clamp(50px, 5vw, 74px); font-weight:800; line-height:1.24; letter-spacing:-.035em; word-break:keep-all; text-shadow:0 2px 24px rgba(0,0,0,.2); }
+/* 타이핑 문구는 \n 자리에서만 줄을 바꾸고(pre), 두 줄 높이를 미리 잡아 문구가 바뀔 때 글자 묶음이 위아래로 흔들리지 않게 한다. */
+#section01.hero-a #typing { display:block; min-height:2.48em; margin-top:8px; color:#5cc8ff; white-space:pre; }
 #section01.hero-a #typing::after { content:""; display:inline-block; width:3px; height:.86em; margin-left:6px; vertical-align:-.06em; background:currentColor; animation:hero-caret 1s steps(1) infinite; }
 @keyframes hero-caret { 50% { opacity:0; } }
 @media (prefers-reduced-motion: reduce) { #section01.hero-a #typing::after { animation:none; } }
